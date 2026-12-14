@@ -1,0 +1,4 @@
+import React from 'react';
+import {registerRoot,Composition,AbsoluteFill,useCurrentFrame,interpolate,spring,useVideoConfig} from 'remotion';
+function Film(){const f=useCurrentFrame();const {fps}=useVideoConfig();const s=spring({frame:f,fps});return <AbsoluteFill style={{background:'#101827',color:'#fff',fontFamily:'sans-serif',justifyContent:'center',alignItems:'center'}}><div style={{width:600,height:4,background:'#c7a66b',transform:'scaleX('+s+')'}}/><h1 style={{fontSize:90,opacity:interpolate(f,[0,30],[0,1],{extrapolateRight:'clamp'})}}>BELAL CREATIVE STUDIO</h1><div style={{fontSize:36}}>Motion engine / technical proof</div></AbsoluteFill>}
+registerRoot(()=> <Composition id="StudioSmoke" component={Film} durationInFrames={120} fps={30} width={1920} height={1080}/>);
